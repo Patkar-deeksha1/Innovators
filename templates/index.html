@@ -1,0 +1,573 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero-gradient">
+    <div class="hero-content">
+        <h1 class="glow-text">SMVITM College IEEE Chapter</h1>
+        <p class="animated-subtitle">Innovate, Collaborate, Lead.</p>
+        <div class="typed-text"></div>
+        <div class="hero-actions mt-4">
+            <a href="#auth-section" class="btn btn-hero me-3">🚀 Join IEEE Now</a>
+            <a href="#events" class="btn btn-hero-secondary">Explore Events</a>
+        </div>
+    </div>
+    </section>
+
+<section id="ieee-info" class="container my-5 py-5 text-center fade-in-section">
+    <h2 class="section-title">Why Be an IEEE Member?</h2>
+    <div class="row pt-4">
+        <div class="col-md-4 mb-4">
+            <div class="info-box shadow-lg p-4 h-100">
+                <i class="fas fa-microchip icon-ieee-blue mb-3"></i>
+                <h5>Cutting-Edge Publications</h5>
+                <p>Access millions of technical papers, journals, and conference proceedings via the IEEE Xplore Digital Library.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="info-box shadow-lg p-4 h-100">
+                <i class="fas fa-handshake icon-ieee-gold mb-3"></i>
+                <h5>Global Networking</h5>
+                <p>Connect with peers, mentors, and industry leaders through local chapter meetings and international conferences.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="info-box shadow-lg p-4 h-100">
+                <i class="fas fa-medal icon-ieee-blue mb-3"></i>
+                <h5>Professional Development</h5>
+                <p>Gain certifications, participate in technical contests, and build your resume with prestigious IEEE credentials.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="events" class="container my-5 py-5 fade-in-section">
+    <h2 class="section-title">Latest Events</h2>
+    <div class="row">
+        {% for event in events %}
+        <div class="col-md-4 mb-4 fade-up">
+            <div class="card card-event p-3 h-100 shadow-hover border-ieee-gold">
+                <h5 class="card-title">{{ event.title }}</h5>
+                <p class="card-text">{{ event.description[:120] }}...</p>
+                <p class="meta-text"><strong>Date:</strong> {{ event.date }} <br> <strong>Venue:</strong> {{ event.venue }}</p>
+                <a href="#" class="btn btn-sm btn-ieee-blue">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="auth-section" class="container my-5 py-5 fade-in-section">
+    <h2 class="section-title">Member Access</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card auth-card shadow-lg">
+                <ul class="nav nav-tabs auth-tabs" id="authTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab" aria-controls="login" aria-selected="true">Member Login</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab" aria-controls="register" aria-selected="false">New Registration</button>
+                    </li>
+                </ul>
+                <div class="tab-content p-4">
+                    <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+                        <p class="text-muted mb-4">Login using your generated IEEE ID and official SODE email.</p>
+                        <form>
+                            <div class="mb-3 floating-label-group">
+                                <input type="text" class="form-control" id="loginIeeeId" placeholder="IEEE ID (e.g., SODE1234)" required>
+                                <label for="loginIeeeId">IEEE ID</label>
+                            </div>
+                            <div class="mb-3 floating-label-group">
+                                <input type="email" class="form-control" id="loginEmail" placeholder="IEEE ID @sode-edu.in" required>
+                                <label for="loginEmail">IEEE ID Email (@sode-edu.in)</label>
+                            </div>
+                            <button type="submit" class="btn btn-ieee-gold w-100 mt-2 hover-scale">Log In</button>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="register" role="tabpanel" aria-labelledby="register-tab">
+                        <p class="text-muted mb-4">Register to generate your unique IEEE ID and institutional email.</p>
+                        <form>
+                            <div class="mb-3 floating-label-group">
+                                <input type="text" class="form-control" id="regName" placeholder="Full Name" required>
+                                <label for="regName">Full Name</label>
+                            </div>
+                            <div class="mb-3 floating-label-group">
+                                <input type="email" class="form-control" id="regEmail" placeholder="Personal Email ID" required>
+                                <label for="regEmail">Personal Email ID</label>
+                            </div>
+                            <button type="submit" class="btn btn-ieee-blue w-100 mt-2 hover-scale">Register & Generate ID</button>
+                            <small class="form-text text-success mt-3" id="successMessage" style="display:none;">
+                                Success! Your credentials have been generated: **[Generated IEEE ID]** and **[ieee_id@sode-edu.in]**. Please use these to log in.
+                            </small>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5 py-5 fade-in-section">
+    <h2 class="section-title">Latest Publications</h2>
+    <div class="row">
+        {% for pub in pubs %}
+        <div class="col-md-4 mb-4 fade-up">
+            <div class="card card-publication p-0 h-100 shadow-hover border-ieee-blue">
+                <img src="{{ url_for('static', filename='images/publication_placeholder.jpg') }}" alt="{{ pub.title }}" class="card-img-top animated-img">
+                <div class="card-body">
+                    <h5 class="card-title">{{ pub.title }}</h5>
+                    <p class="card-text"><strong>Authors:</strong> {{ pub.authors }}</p>
+                    <a href="{{ pub.link }}" class="btn btn-sm btn-ieee-blue pulse-button" target="_blank">View Publication</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="gallery" class="container my-5 py-5 fade-in-section">
+    <h2 class="section-title">Our Achievements & Moments</h2>
+    <div class="row">
+        {% for image in images %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="gallery-item shadow-lg rotate-on-hover">
+                <img src="{{ url_for('static', filename=image.url) }}" alt="{{ image.caption }}" class="img-fluid gallery-img">
+                <div class="gallery-overlay">
+                    <p class="overlay-text">{{ image.caption }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
+
+{% block styles %}
+<style>
+/* ----------------------------------
+    1. Color Palette & Typography
+----------------------------------- */
+:root {
+    --ieee-blue: #00629B; /* Official IEEE Blue */
+    --ieee-gold: #F5A800; /* IEEE Gold/Orange Accent */
+    --background-dark: #121212; /* Dark Mode Base */
+    --text-light: #E0E0E0;
+    --card-bg: #1e1e1e;
+    --shadow-color: rgba(0, 0, 0, 0.7);
+}
+body {
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    font-family: 'Poppins', sans-serif; /* Recommended modern font */
+}
+a { color: var(--ieee-blue); text-decoration: none; }
+a:hover { color: var(--ieee-gold); }
+
+/* ----------------------------------
+    2. Hero Section & Gradient Animation
+----------------------------------- */
+.hero-gradient {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Electric, Animated Gradient */
+    background: linear-gradient(135deg, var(--background-dark), var(--ieee-blue), var(--ieee-gold), var(--background-dark));
+    background-size: 600% 600%;
+    animation: hyperGradientBG 25s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+@keyframes hyperGradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Hero Text & Glow */
+.hero-content { z-index: 10; }
+.glow-text {
+    font-size: 5rem;
+    color: var(--text-light);
+    font-weight: 900;
+    text-shadow: 0 0 5px var(--ieee-blue), 0 0 15px var(--ieee-gold);
+    animation: textGlow 3s ease-in-out infinite alternate;
+}
+.animated-subtitle {
+    font-size: 2rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+@keyframes textGlow {
+    0% { text-shadow: 0 0 5px var(--ieee-blue), 0 0 10px var(--ieee-gold); }
+    100% { text-shadow: 0 0 10px var(--ieee-blue), 0 0 20px var(--ieee-gold), 0 0 30px var(--ieee-blue); }
+}
+
+/* Typed Text Animation */
+.typed-text {
+    font-size: 1.8rem;
+    color: var(--ieee-gold);
+    min-height: 40px;
+    font-weight: 600;
+}
+
+/* ----------------------------------
+    3. Buttons & Utilities
+----------------------------------- */
+.btn-hero {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    background: var(--ieee-gold);
+    color: var(--background-dark);
+    border: 2px solid var(--ieee-gold);
+    transition: 0.4s;
+}
+.btn-hero:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(245, 168, 0, 0.5);
+    background: var(--ieee-gold); /* Keep background solid */
+    color: var(--background-dark);
+}
+.btn-hero-secondary {
+    background: transparent;
+    border: 2px solid var(--ieee-blue);
+    color: var(--text-light);
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: 0.4s;
+}
+.btn-hero-secondary:hover {
+    background: var(--ieee-blue);
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 98, 155, 0.5);
+}
+
+.btn-ieee-blue {
+    background-color: var(--ieee-blue);
+    border-color: var(--ieee-blue);
+    color: white;
+}
+.btn-ieee-blue:hover {
+    background-color: #004a75;
+    border-color: #004a75;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 98, 155, 0.4);
+}
+.btn-ieee-gold {
+    background-color: var(--ieee-gold);
+    border-color: var(--ieee-gold);
+    color: var(--background-dark);
+    font-weight: 600;
+}
+.btn-ieee-gold:hover {
+    background-color: #d79700;
+    border-color: #d79700;
+    color: var(--background-dark);
+    box-shadow: 0 4px 10px rgba(245, 168, 0, 0.5);
+}
+
+/* Pulse Animation for Buttons */
+.pulse-button {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 98, 155, 0.4); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(0, 98, 155, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 98, 155, 0); }
+}
+
+/* ----------------------------------
+    4. General Sections
+----------------------------------- */
+.section-title {
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 60px;
+    position: relative;
+    text-transform: uppercase;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 150px;
+    height: 6px;
+    background: linear-gradient(90deg, var(--ieee-blue), var(--ieee-gold));
+    margin: 15px auto 0;
+    border-radius: 3px;
+    animation: expandTitle 3s infinite alternate;
+}
+@keyframes expandTitle {
+    from { width: 100px; }
+    to { width: 200px; }
+}
+
+/* ----------------------------------
+    5. Cards & Hover Effects
+----------------------------------- */
+.card {
+    border: none;
+    border-radius: 20px;
+    background-color: var(--card-bg);
+    color: var(--text-light);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1); /* Smoother transition */
+    overflow: hidden;
+    position: relative;
+}
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px var(--shadow-color);
+}
+.shadow-hover {
+    box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+/* Publication Card Specifics */
+.card-publication {
+    border: 1px solid rgba(0, 98, 155, 0.1);
+}
+.card-publication:hover {
+    border: 1px solid var(--ieee-gold);
+}
+.animated-img {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.8s ease-out;
+}
+.card-publication:hover .animated-img {
+    transform: scale(1.05) rotateZ(1deg);
+    opacity: 0.85;
+}
+
+/* Info Boxes (Why IEEE Section) */
+.info-box {
+    border: 2px solid var(--ieee-blue);
+    border-radius: 15px;
+    background-color: var(--card-bg);
+    transition: transform 0.4s ease;
+}
+.info-box:hover {
+    transform: rotateY(5deg) scale(1.03);
+    border-color: var(--ieee-gold);
+}
+.icon-ieee-blue { color: var(--ieee-blue); font-size: 3rem; }
+.icon-ieee-gold { color: var(--ieee-gold); font-size: 3rem; }
+
+/* ----------------------------------
+    6. Gallery Section (Images)
+----------------------------------- */
+.gallery-item {
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.5s ease-out;
+}
+.gallery-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+.rotate-on-hover:hover {
+    transform: scale(1.05) rotateZ(-1deg);
+    box-shadow: 0 15px 30px rgba(245, 168, 0, 0.4);
+}
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 98, 155, 0.8); /* IEEE Blue Overlay */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+.overlay-text {
+    padding: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ----------------------------------
+    7. Login & Registration Forms
+----------------------------------- */
+.auth-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--ieee-blue);
+    border-radius: 20px;
+    overflow: hidden;
+}
+.auth-tabs .nav-link {
+    color: var(--text-light);
+    border: none;
+    border-radius: 0;
+    padding: 15px 25px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+.auth-tabs .nav-link.active {
+    background-color: var(--ieee-blue);
+    color: white;
+    border-radius: 20px 20px 0 0;
+}
+.auth-tabs .nav-link:hover:not(.active) {
+    background-color: #2b2b2b;
+    color: var(--ieee-gold);
+}
+
+/* Floating Label for Forms */
+.floating-label-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+.form-control {
+    background-color: #2b2b2b;
+    color: var(--text-light);
+    border: 1px solid #444;
+    padding-top: 20px;
+}
+.form-control:focus {
+    background-color: #2b2b2b;
+    color: var(--text-light);
+    border-color: var(--ieee-gold);
+    box-shadow: 0 0 0 0.25rem rgba(245, 168, 0, 0.25);
+}
+.floating-label-group label {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    font-size: 0.8rem;
+    color: #999;
+    pointer-events: none;
+    transition: all 0.1s ease-out;
+}
+
+/* ----------------------------------
+    8. Scroll Animations
+----------------------------------- */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.fade-in-section {
+    opacity: 0;
+    transition: all 0.7s ease-out;
+    transform: translateY(50px);
+}
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.fade-up {
+    opacity: 0;
+    transform: translateY(50px);
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// 1. Scroll Animation Logic
+const fadeEls = document.querySelectorAll('.fade-up');
+const sections = document.querySelectorAll('.fade-in-section');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+// Initial Fade-up elements (e.g., Cards)
+window.addEventListener('scroll', () => {
+    const triggerBottom = window.innerHeight * 0.85;
+    fadeEls.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if(top < triggerBottom) el.style.animation = 'fadeInUp 1s forwards';
+    });
+});
+
+// Full Section Fade-in (for "Why IEEE", "Gallery", etc.)
+sections.forEach(section => {
+    observer.observe(section);
+});
+
+// 2. Typed Text Animation
+const typedText = document.querySelector('.typed-text');
+const words = ["Global Standards.", "Technical Excellence.", "Community Driven."];
+let wordIndex = 0;
+let charIndex = 0;
+let typingDelay = 100;
+let erasingDelay = 50;
+let newWordDelay = 2000;
+
+function type() {
+    if(charIndex < words[wordIndex].length) {
+        typedText.textContent += words[wordIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, typingDelay);
+    } else {
+        setTimeout(erase, newWordDelay);
+    }
+}
+
+function erase() {
+    if(charIndex > 0) {
+        typedText.textContent = words[wordIndex].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(erase, erasingDelay);
+    } else {
+        wordIndex = (wordIndex + 1) % words.length;
+        setTimeout(type, typingDelay + 500);
+    }
+}
+
+// 3. Simple Form Logic Simulation (Visual feedback only)
+document.addEventListener("DOMContentLoaded", function() {
+    setTimeout(type, 1000); // Start Typed Text
+
+    // Simulate ID Generation on Registration Submit
+    const regForm = document.querySelector('#register form');
+    regForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        
+        // Simple logic to generate a unique ID
+        const ieeeId = "SODE" + Math.floor(Math.random() * 9000 + 1000);
+        const ieeeEmail = ieeeId.toLowerCase() + "@sode-edu.in";
+
+        const successMessage = document.getElementById('successMessage');
+        successMessage.innerHTML = `Success! Your credentials have been generated: 
+                                    **IEEE ID:** <span class="text-warning">${ieeeId}</span> and 
+                                    **Login Email:** <span class="text-warning">${ieeeEmail}</span>. 
+                                    Please use these to log in.`;
+        successMessage.style.display = 'block';
+
+        // Set login fields for convenience (optional)
+        document.getElementById('loginIeeeId').value = ieeeId;
+        document.getElementById('loginEmail').value = ieeeEmail;
+    });
+});
+</script>
+{% endblock %}

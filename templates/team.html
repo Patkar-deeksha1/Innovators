@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container my-5">
+  <h2 class="mb-4 text-center">Our Team</h2>
+  <div class="row g-4">
+    {% for member in team %}
+    <div class="col-md-4 fade-up">
+      <div class="card card-team h-100 text-center shadow" style="background: linear-gradient(135deg, #ff758c, #ff7eb3);">
+        <img src="{{ member.image_url or url_for('static', filename='default_member.jpg') }}" class="card-img-top rounded-circle mx-auto mt-3" style="width:120px; height:120px; object-fit:cover;" alt="Member">
+        <div class="card-body">
+          <h5 class="card-title">{{ member.name }}</h5>
+          <p class="card-text">{{ member.role }}</p>
+          <p>Email: {{ member.email }}</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

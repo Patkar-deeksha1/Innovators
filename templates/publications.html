@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">All Publications</h2>
+<div class="row">
+    {% for pub in publications %}
+    <div class="col-md-4 mb-4">
+        <div class="card p-3 h-100">
+            <h5 class="card-title">{{ pub.title }}</h5>
+            <p class="card-text"><strong>Authors:</strong> {{ pub.authors }}</p>
+            <p><strong>Date:</strong> {{ pub.date }}</p>
+            <a href="{{ pub.link }}" class="btn btn-sm btn-primary" target="_blank">View Publication</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

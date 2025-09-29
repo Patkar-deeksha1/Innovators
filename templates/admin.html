@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <h2>Admin Panel</h2>
+  <h3>Users</h3>
+  <table>
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr>
+    {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+        <td>
+          <form method="post" action="{{ url_for('change_role', user_id=u.id) }}">
+            <select name="role">
+              <option value="member" {% if u.role=='member' %}selected{% endif %}>member</option>
+              <option value="office_bearer" {% if u.role=='office_bearer' %}selected{% endif %}>office_bearer</option>
+              <option value="admin" {% if u.role=='admin' %}selected{% endif %}>admin</option>
+            </select>
+            <button>Save</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+  <h3>Events</h3>
+  <ul>{% for e in events %}<li>{{ e.title }} - {{ e.date }}</li>{% endfor %}</ul>
+{% endblock %}

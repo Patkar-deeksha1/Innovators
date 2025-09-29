@@ -1,0 +1,13 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <h2>Create Event</h2>
+  <form method="post" enctype="multipart/form-data">
+    <label>Title</label><input name="title" required /><br/>
+    <label>Date / Time</label><input name="date" /><br/>
+    <label>Venue</label><input name="venue" /><br/>
+    <label>Description</label><textarea name="description"></textarea><br/>
+    <label>Photos</label><input type="file" name="photos" multiple /><br/>
+    <button>Create</button>
+  </form>
+{% endblock %}

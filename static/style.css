@@ -1,0 +1,308 @@
+
+/* ----------------------------------
+    0. Variables & Base Settings
+----------------------------------- */
+:root {
+    --ieee-blue: #00629B; /* Official IEEE Blue */
+    --ieee-gold: #F5A800; /* IEEE Gold/Orange Accent */
+    --primary-color: var(--ieee-blue);
+    --accent-color: var(--ieee-gold);
+    --text-dark: #333;
+    --background-light: #f5f5f5;
+}
+
+/* ----------- Body & Fonts (Larger) ----------- */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    font-size: 1.15rem; /* Increased Base Font Size */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 900; /* Bolder headings */
+}
+h1 { font-size: 3.8rem; }
+h2 { font-size: 2.8rem; }
+h3 { font-size: 2rem; }
+
+
+/* ----------- Navbar (Styled to IEEE Blue) ----------- */
+.navbar {
+    transition: all 0.4s ease;
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.navbar-brand {
+    font-size: 1.8rem; /* Larger Brand Font */
+    font-weight: 900;
+    color: var(--primary-color) !important;
+    transition: 0.3s;
+}
+.navbar-brand:hover {
+    color: var(--accent-color) !important;
+}
+.nav-link {
+    font-weight: 600;
+    color: var(--text-dark) !important;
+    position: relative;
+    transition: all 0.3s ease;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-color); /* Gold accent line */
+    transition: 0.4s;
+}
+.nav-link:hover::after {
+    width: 80%;
+}
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* ----------- Hero Section (Animated Gradient Background) ----------- */
+.hero {
+    /* Hyper-Gradient Background Animation */
+    background: linear-gradient(-45deg, #ffffff, #e3f2fd, var(--primary-color), var(--accent-color));
+    background-size: 400% 400%;
+    animation: gradientBG 25s ease infinite; /* Slow, smooth animation */
+    color: var(--text-dark);
+    text-align: center;
+    padding: 120px 20px; /* More vertical space */
+    position: relative;
+    overflow: hidden;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/* The ::after overlay is removed as the gradient handles the background effect */
+
+/* Hero Animation Keyframes (Smoother and Slower) */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero h1 {
+    font-size: 4.8rem; /* Much Larger Title */
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(0, 98, 155, 0.3); /* Subtle blue glow */
+    animation-delay: 0.2s;
+}
+.hero p {
+    font-size: 1.8rem; /* Larger Subtitle */
+    font-weight: 400;
+    color: var(--text-dark);
+    animation-delay: 0.6s;
+    margin-bottom: 30px;
+}
+.hero a.btn {
+    /* Button size adjusted to be small */
+    font-size: 1rem; 
+    padding: 8px 25px; 
+    border-radius: 50px;
+    animation-delay: 1s;
+}
+
+/* Hero text fade-in animation */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ----------- Section Headings (Global) ----------- */
+.section-heading {
+    text-align: center;
+    margin-bottom: 70px; /* More space */
+    position: relative;
+    padding-bottom: 20px;
+}
+.section-heading h2 {
+    font-size: 2.8rem; /* Use the larger h2 size */
+    color: var(--primary-color);
+}
+.section-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px; /* Wider accent line */
+    height: 6px; /* Thicker accent line */
+    background-color: var(--accent-color);
+    border-radius: 3px;
+    /* Pulsing animation on accent line */
+    animation: pulseLine 3s infinite ease-in-out; 
+}
+@keyframes pulseLine {
+    0% { transform: translateX(-50%) scaleX(1); opacity: 1; }
+    50% { transform: translateX(-50%) scaleX(1.1); opacity: 0.8; }
+    100% { transform: translateX(-50%) scaleX(1); opacity: 1; }
+}
+
+
+/* ----------- Cards (More Aggressive 3D Hover) ----------- */
+.card {
+    border-radius: 20px; /* More rounded corners */
+    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother, bolder transition */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+.card:hover {
+    transform: translateY(-20px) rotateX(2deg) rotateY(1deg); /* Stronger vertical lift */
+    box-shadow: 0 35px 60px rgba(0,0,0,0.3); /* Darker, more pronounced shadow */
+}
+.card::before {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(0, 98, 155, 0.08); /* Subtle IEEE Blue tint */
+    transition: all 0.5s;
+}
+.card:hover::before {
+    width: 100%;
+}
+
+/* Card fade-in on scroll */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px); /* More movement */
+    transition: all 1s ease-out; /* Slower, smoother scroll effect */
+}
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ----------- Buttons (IEEE Colors) ----------- */
+.btn-primary {
+    background: linear-gradient(90deg, var(--primary-color), #004a75);
+    border: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 20px rgba(0, 98, 155, 0.4);
+    font-weight: 700;
+}
+.btn-primary:hover {
+    background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+    transform: scale(1.08); /* Bolder scale */
+    box-shadow: 0 18px 30px rgba(245, 168, 0, 0.6); /* Gold glow on hover */
+}
+
+.btn-success {
+    background: linear-gradient(90deg, var(--accent-color), #d79700);
+    border: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 20px rgba(245, 168, 0, 0.4);
+    color: var(--text-dark); /* Ensure dark text on gold button */
+    font-weight: 700;
+}
+.btn-success:hover {
+    transform: scale(1.08);
+    box-shadow: 0 18px 30px rgba(245, 168, 0, 0.6);
+}
+
+/* ----------- Feature Boxes / Icons ----------- */
+.feature-box {
+    /* ... existing styles ... */
+}
+.feature-box:hover {
+    box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+    transform: translateY(-8px);
+}
+.feature-icon {
+    font-size: 3.5rem; /* Larger icon */
+    color: var(--primary-color);
+    transition: transform 0.6s ease, color 0.4s ease;
+}
+.feature-box:hover .feature-icon {
+    transform: rotateY(360deg) scale(1.1); /* Full spin and slight scale */
+    color: var(--accent-color); /* Change color on hover */
+}
+
+/* ----------- Image Overlays (Gallery) ----------- */
+.image-overlay-container {
+    border-radius: 15px;
+}
+.image-overlay-container:hover img {
+    transform: scale(1.15) rotateZ(1deg); /* Stronger zoom and slight tilt */
+}
+.overlay-content {
+    background: rgba(0, 98, 155, 0.85); /* Deeper IEEE Blue overlay */
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+.image-overlay-container:hover .overlay-content {
+    opacity: 1;
+}
+
+/* ----------- Call to Action (CTA) Section ----------- */
+.cta-section {
+    /* MODIFIED: Added max-width and centered the block */
+    max-width: 800px; 
+    margin: 50px auto; 
+
+    background-color: var(--primary-color);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+.cta-section h2 {
+    font-size: 2.5rem; /* Slightly larger CTA heading */
+}
+.btn-cta {
+    background-color: var(--accent-color);
+    color: var(--text-dark);
+    font-size: 1.3rem;
+    /* ... existing styles ... */
+}
+.btn-cta:hover {
+    background-color: #ffcd39;
+    transform: scale(1.1);
+    box-shadow: 0 12px 25px rgba(255,193,7,0.6);
+}
+
+/* ----------- Footer ----------- */
+footer {
+    background-color: var(--primary-color);
+    /* ... existing styles ... */
+}
+footer a:hover {
+    color: var(--accent-color);
+}
+
+/* ----------- Responsive adjustments ----------- */
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+    .hero p {
+        font-size: 1.4rem;
+    }
+    .section-heading h2 {
+        font-size: 2.2rem;
+    }
+}
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    .hero p {
+        font-size: 1.2rem;
+    }
+}

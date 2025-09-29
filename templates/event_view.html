@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ event.title }}</h2>
+  <p><strong>{{ event.date }}</strong> | {{ event.venue }}</p>
+  <p>{{ event.description }}</p>
+  <p>Created by: {{ creator.name if creator else 'Unknown' }}</p>
+  <h3>Photos</h3>
+  <div class="gallery">
+  {% for p in photos %}
+    <img src="{{ p.url }}" alt="{{ p.filename }}" />
+  {% else %}<p>No photos</p>{% endfor %}
+  </div>
+{% endblock %}
